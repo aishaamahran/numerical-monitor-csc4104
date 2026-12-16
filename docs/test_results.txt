@@ -16,3 +16,5 @@ Generated-document checks:
   Dataset: 49 cleaned observations, 1 interpolation status, fixed 0.5-minute spacing.
 
 The report PDF was rendered to PNG for visual inspection. The report's section spacing, plots, decision table, and complete data appendix were reviewed. The presentation package structure and slide text were inspected with python-pptx; a slide-by-slide rendered preview was not available in the local runtime.
+
+Public GitHub reproduction check (commit ec92515): cloned the repository into a new work directory, ran `python main.py`, ran `python -m pytest -q` (29 passed), and rebuilt the report and presentation. The cloned PDF opened as 12 text-bearing pages and the cloned PowerPoint opened as 12 slides. The roster wording, A-H role labels, presentation split, and two-person rubric columns were checked.
