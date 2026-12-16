@@ -1,6 +1,6 @@
 # Authentic team Git contribution log
 
-The brief requires each student to contribute under their own Git identity. The provided team names are Aisha Samir and Rola Hany. Their Git emails/accounts and assignment to the A-H roles have not been supplied. Do not invent these details; configure each actual identity before that member's commit.
+The actual team has two students: Aisha Samir and Rola Hany. The assignment brief describes eight team members, so obtain instructor approval for the two-person team. Current repository commits are from Aisha's account only; Rola must make an authentic contribution commit from her own GitHub identity for GitHub to record her as a contributor. Do not manufacture commits or claim that the suggested speaking split records authorship.
 
 ```powershell
 git init
@@ -23,4 +23,4 @@ Repeat for each person's own changed files and commit, using the actual student'
 | G | `numerical_monitor/ode.py` | G: Euler and RK4 trajectories |
 | H | `numerical_monitor/pipeline.py`, `main.py`, `tests/`, `README.md`, `docs/` | H: pipeline, tests and submission docs |
 
-Before submission run `git log --format="%h %an <%ae> %s"` and verify all eight actual members appear. The current workspace has no real team roster; a truthful authorship history must be made by the students themselves.
+Before submission run `git log --format="%h %an <%ae> %s"` and verify both actual students appear. Rola can fork the public repository, make her substantive assigned change, commit and push from her own account, then open a pull request for the team to merge. The two-person team still needs instructor approval because the brief requests eight members.

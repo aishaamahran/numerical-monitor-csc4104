@@ -1,6 +1,6 @@
-# Individual oral defense guide (five minutes per member)
+# Individual oral defense guide (five minutes per person)
 
-The project rubric scores a five-minute oral explanation for each individual task. Use this guide separately from the 10-12 minute team presentation. Replace role letters with actual names. Members should explain their own implementation in their own words, including a live hand calculation and one failure case.
+The actual team has two students, Aisha Samir and Rola Hany. The brief's role pages A-H are work packages, not eight people. Suggested five-minute individual defenses: Aisha covers roles A-D (about one minute per role); Rola covers roles E-H (about one minute per role), then use the remaining time to connect the methods and discuss one failure/limitation. The detailed role notes below are preparation references, not a claim about who authored each file. Confirm the speaking split with the team and get instructor approval for a two-person team because the brief describes eight members.
 
 ## A - Data and error report
 

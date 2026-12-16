@@ -111,6 +111,7 @@ def build_report(r):
     heading(c,"From raw samples to an operational decision","Team project | collective introduction",1)
     y=H-105
     y=paragraph(c,"<b>Team members:</b> Aisha Samir and Rola Hany",42,y,W-84)
+    y=paragraph(c,"<b>Actual team size:</b> 2 students. The brief specifies an eight-member team; A-H below are the eight work packages completed in this project, not eight people. Instructor approval for the two-person team is still needed.",42,y,W-84,"small")
     y-=4
     y=paragraph(c,"<b>Project question.</b> How quickly is a monitored server request queue declining, when will it fall below the 50-request service threshold, and how dependable is that estimate?",42,y,W-84)
     y-=8; y=section(c,"Shared data and reproducibility",42,y)
@@ -128,7 +129,7 @@ def build_report(r):
     c.showPage()
 
     # 2: A
-    heading(c,"A | Prepare data and measure error","Member A | data collection and quality",2); y=H-105
+    heading(c,"A | Prepare data and measure error","Role A | data collection and quality",2); y=H-105
     y=paragraph(c,"The generator saves a preserved raw series before any cleaning. A's `error_report` returns absolute error |m-r|, relative error |m-r|/|r|, percentage error, and an explicit accept/reject decision for a stated tolerance. When the reference is zero, exact agreement gives zero error; any nonzero reading has infinite relative error.",42,y,W-84)
     y=section(c,"Known-error acceptance check",42,y)
     e=r["measurement_quality"]
@@ -144,7 +145,7 @@ def build_report(r):
     c.showPage()
 
     # 3: B
-    heading(c,"B | Fill a gap, label extrapolation","Member B | linear interpolation",3); y=H-105
+    heading(c,"B | Fill a gap, label extrapolation","Role B | linear interpolation",3); y=H-105
     y=paragraph(c,"For adjacent points (t1,Q1) and (t2,Q2), Q(t)=Q1+(Q2-Q1)*(t-t1)/(t2-t1). The code rejects equal abscissas, non-finite inputs, and reversed endpoints. It labels an in-range answer as interpolation and an out-of-range answer as extrapolation.",42,y,W-84)
     y=section(c,"Calculated values",42,y); p=r["interpolation"]; ex=r["extrapolation"]
     y=table(c,["Estimate","Method","Value","Reference / note"],[
@@ -157,7 +158,7 @@ def build_report(r):
     c.showPage()
 
     # 4: C
-    heading(c,"C | Describe the noisy trend","Member C | least-squares line",4); y=H-105
+    heading(c,"C | Describe the noisy trend","Role C | least-squares line",4); y=H-105
     fit=r["linear_fit"]
     y=paragraph(c,"A straight-line least-squares model Q_fit(t)=a+b*t is fit to all cleaned observations using NumPy's least-squares routine. NumPy is limited to vectorized calculations and least squares. Residuals are observed minus predicted and SSE is their squared sum.",42,y,W-84)
     y=table(c,["Parameter","Estimate","Units / interpretation"],[
@@ -169,7 +170,7 @@ def build_report(r):
     c.showPage()
 
     # 5: D
-    heading(c,"D | Estimate the threshold time","Member D | root finding",5); y=H-105
+    heading(c,"D | Estimate the threshold time","Role D | root finding",5); y=H-105
     th=r["threshold_decision"]; b=th["bisection"]; n=th["newton"]
     y=paragraph(c,"Define g(t)=Q_fit(t)-50. Bisection needs opposite signs at the endpoints; it repeatedly halves the valid bracket. Newton updates t_next=t-g(t)/g_prime(t) and rejects a zero or non-finite derivative. Both solve the same straight-line crossing independently.",42,y,W-84)
     y=table(c,["Method","Crossing (min)","Iterations","Residual"],[
@@ -181,7 +182,7 @@ def build_report(r):
     c.showPage()
 
     # 6: E
-    heading(c,"E | Estimate rate and inspect h","Member E | finite differences",6); y=H-105
+    heading(c,"E | Estimate rate and inspect h","Role E | finite differences",6); y=H-105
     d=r["finite_differences"]
     y=paragraph(c,"For positive h, forward and backward differences use one-sided neighbors; the central difference uses both sides. The second difference estimates curvature. The data grid is checked for equal spacing before formulas that assume uniform samples.",42,y,W-84)
     y=table(c,["Estimate at 10 min","Value","Units"],[
@@ -199,7 +200,7 @@ def build_report(r):
     c.showPage()
 
     # 7: F
-    heading(c,"F | Accumulate queue burden","Member F | numerical integration",7); y=H-105
+    heading(c,"F | Accumulate queue burden","Role F | numerical integration",7); y=H-105
     z=r["accumulation"]
     y=paragraph(c,"The composite trapezoidal rule sums panel areas. Simpson's one-third rule uses alternating 4/2 weights and requires equally spaced samples and an even number of subintervals. With 49 samples there are 48 valid intervals. Integrating requests over minutes yields request-minutes.",42,y,W-84)
     y=table(c,["Method","Estimate","Reference","Absolute error"],[
@@ -211,7 +212,7 @@ def build_report(r):
     c.showPage()
 
     # 8: G
-    heading(c,"G | Simulate queue decay","Member G | Euler and RK4",8); y=H-105
+    heading(c,"G | Simulate queue decay","Role G | Euler and RK4",8); y=H-105
     ode=r["ode_forecast"]
     y=paragraph(c,"The model is dQ/dt=-k*Q with k=0.05 per minute, initial state from the first cleaned measurement, and exact reference Q(t)=Q0*exp(-k*t). Euler uses one slope per step; classical RK4 evaluates four slopes. Both functions return the full time/state path.",42,y,W-84)
     rows=[]
@@ -224,7 +225,7 @@ def build_report(r):
     c.showPage()
 
     # 9: H
-    heading(c,"H | Integrate, test, and report","Member H | pipeline and quality",9); y=H-105
+    heading(c,"H | Integrate, test, and report","Role H | pipeline and quality",9); y=H-105
     y=paragraph(c,"`main.py` is the single entry point. It preserves or generates the source, performs validation and cleaning, invokes each role function, and writes machine-readable results and figures. Computation is separate from input checks and reporting.",42,y,W-84)
     y=section(c,"Quality evidence",42,y)
     y=table(c,["Group case","Implementation evidence","Result"],[
@@ -235,7 +236,7 @@ def build_report(r):
       ("Euler/RK4 h=0.5, 0.1","full paths vs exact reference","errors recorded")],42,y,W-84,[135,245,W-84-380],31)
     y=section(c,"Reproducible artifacts",42,y)
     y=paragraph(c,"49 raw and cleaned records; JSON data card; full JSON results; concise CSV summary; queue/trend and step-error SVG charts; twelve-page role-organized report with data appendix; twelve-slide presentation; timed speaker script; checklist and assessment sheet.",42,y,W-84)
-    box(c,42,y-3,W-84,92,"Tests and constraints","The pytest suite covers hand checks, accepted/rejected boundaries, and integrated file generation. NumPy is limited to vectorized operations and least squares. SciPy solvers and integrators are not used. Team member names and account identities remain unfilled to avoid fabricated authorship.",TEAL)
+    box(c,42,y-3,W-84,92,"Tests and team constraint","The pytest suite covers hand checks, accepted/rejected boundaries, and integrated file generation. NumPy is limited to vectorized operations and least squares. This is a two-person team completing eight work packages; the brief's eight-member roster still needs instructor approval. GitHub currently records Aisha's account only; Rola must make her own authentic commit.",TEAL)
     c.showPage()
 
     # 10: conclusion
@@ -248,7 +249,7 @@ def build_report(r):
     y=paragraph(c,"The series is synthetic and unusually well documented; it cannot represent all real arrival/service dynamics. The known reference is not available for real readings. A global straight-line fit is structurally different from exponential decay. Linear extrapolation beyond the observed window has low confidence. The report's integral is request-minutes, not kWh. Numerical precision does not remove data or model uncertainty.",42,y,W-84)
     y-=8
     y=section(c,"Completion and team preparation",42,y)
-    y=paragraph(c,"All seven method links, integration code, tests, source data, plots, report and presentation files are included. Each team member should fill their actual name, review their assigned function and page, rehearse the calculation by hand, and make their own named Git commit. The written brief's 10-12 minute total conflicts with its two minutes per eight members; the included script targets 12 minutes pending instructor clarification.",42,y,W-84)
+    y=paragraph(c,"All seven method links, integration code, tests, source data, plots, report and presentation files are included. Aisha Samir and Rola Hany are the two actual students; the proposed presentation split is A-D for Aisha and E-H for Rola and should be confirmed. Rola still needs an authentic GitHub commit. The brief also assumes eight team members and has a 10-12 minute total versus two minutes each; both team size and talk duration need instructor confirmation.",42,y,W-84)
     c.showPage()
     # Appendix: complete clean data table (all 49 observations, 25 + 24 rows).
     clean_rows=[]
@@ -310,47 +311,47 @@ def build_presentation(r):
     bullet(s,1.05,4.45,11,["Prepare → estimate → differentiate → integrate/model → validate → decide","One preserved raw file; every role runs on the same cleaned observations"],17,teal)
 
     d=r["measurement_quality"]
-    s=base("A | Preserve data and quantify error","Member A · data quality",3,teal)
+    s=base("A | Preserve data and quantify error","Role A · data quality",3,teal)
     card(s,.9,1.9,3.6,2.2,"Data construction","Seed 4104; exponential decay; 0.75% noise; one missing point; one known +4% bias.",teal,16)
     card(s,4.9,1.9,3.6,2.2,"Cleaning","Keep raw CSV unchanged. Fill only the isolated interior gap by linear interpolation; mark its status.",blue,16)
     card(s,8.9,1.9,3.45,2.2,"Error decision",f"|m-r| = {d['absolute_error']:.3f} requests\nRelative = {100*d['relative_error']:.2f}%\nTolerance = 5%; result: ACCEPT",orange,16)
     text(s,1,4.65,11,.8,"Ground truth is synthetic validation metadata only; methods never receive it as an input.",20,navy,True)
 
     p=r["interpolation"]
-    s=base("B | Estimate a gap, label the confidence","Member B · interpolation",4,blue)
+    s=base("B | Estimate a gap, label the confidence","Role B · interpolation",4,blue)
     text(s,.95,1.85,11,.65,"Q(t) = Q₁ + (Q₂ − Q₁)(t − t₁)/(t₂ − t₁)",24,navy,True)
     card(s,.95,2.8,5.35,2.2,"Inside observations · t = 8 min",f"Estimate {p['value']:.3f} requests\nReference {p['reference']:.3f}; abs. error {p['absolute_error']:.3f}\nStatus: interpolation",blue,17)
     card(s,6.95,2.8,5.35,2.2,"Outside observations · t = 25 min",f"Estimate {r['extrapolation']['value']:.3f} requests\nStatus: extrapolation; confidence lower\nTrend may curve toward zero",orange,17)
     text(s,1,5.65,11,.5,"Repeated x values and non-finite inputs are rejected.",17,muted)
 
     fit=r["linear_fit"]
-    s=base("C | Fit a line and inspect residuals","Member C · least squares",5,blue)
+    s=base("C | Fit a line and inspect residuals","Role C · least squares",5,blue)
     card(s,.9,1.85,4.0,2.5,"Model",f"Q̂(t) = a + bt\na = {fit['intercept_requests']:.3f} requests\nb = {fit['slope_requests_per_min']:.3f} requests/min\nSSE = {fit['sse_requests_squared']:.2f} requests²",blue,17)
     card(s,5.35,1.85,3.0,2.5,"Reading the slope","Average fitted decline across the full observation window; it is not the exponential decay model.",teal,16)
     card(s,8.8,1.85,3.55,2.5,"Evidence","Predictions, observed-minus-fit residuals, SSE, unit interpretation and plot are saved.",orange,16)
     text(s,1,5.05,11,.9,"NumPy is used for the least-squares solve; numerical methods are otherwise implemented directly.",16,muted)
 
     th=r["threshold_decision"]
-    s=base("D | Find when the fitted trend crosses 50","Member D · roots and decision",6,orange)
+    s=base("D | Find when the fitted trend crosses 50","Role D · roots and decision",6,orange)
     card(s,.9,1.9,3.65,2.4,"Bisection",f"t = {th['bisection']['root']:.5f} min\n{th['bisection']['iterations']} iterations\nSmall final residual",blue,18)
     card(s,4.85,1.9,3.65,2.4,"Newton",f"t = {th['newton']['root']:.5f} min\n{th['newton']['iterations']} iterations\nSame line crossing",teal,18)
     card(s,8.8,1.9,3.55,2.4,"Reference",f"Exponential crossing = {th['reference_crossing_min']:.2f} min\nTrend/model gap = {th['linear_fit_crossing_abs_error_min']:.2f} min",orange,16)
     text(s,1,4.85,11,.8,"Reject a bracket without sign change. Root precision cannot fix the trend model's form error.",18,navy,True)
 
     d=r["finite_differences"]
-    s=base("E | Estimate the rate; vary h","Member E · numerical differentiation",7,teal)
+    s=base("E | Estimate the rate; vary h","Role E · numerical differentiation",7,teal)
     card(s,.9,1.8,5.0,2.45,"At 10 minutes · data step h = 0.5",f"Forward  {d['forward_requests_per_min']:.4f} req/min\nBackward {d['backward_requests_per_min']:.4f} req/min\nCentral  {d['central_requests_per_min']:.4f} req/min\nSecond   {d['second_requests_per_min2']:.4f} req/min²",teal,16)
     card(s,6.4,1.8,5.95,2.45,"Three h values on exact reference", "h = 1, 0.5, 0.1 min\nCentral and second differences compared with exact derivatives.\nRounding-to-3dp compared with truncation-to-3dp.",blue,17)
     text(s,1,4.95,11,.7,"All h must be positive. Uniform-grid formulas reject unequal spacing.",18,navy,True)
 
     integ=r["accumulation"]
-    s=base("F | Accumulate queue burden","Member F · quadrature",8,blue)
+    s=base("F | Accumulate queue burden","Role F · quadrature",8,blue)
     card(s,.9,1.9,5.0,2.45,"Trapezoidal",f"{integ['trapezoid']['value']:.3f} request-minutes\nAbsolute error {integ['trapezoid_abs_error']:.3f}\nWorks on a nonuniform grid.",blue,18)
     card(s,6.4,1.9,5.95,2.45,"Simpson 1/3",f"{integ['simpson']['value']:.3f} request-minutes\nAbsolute error {integ['simpson_abs_error']:.3f}\n48 equal subintervals; odd count rejected.",teal,18)
     text(s,1,5.0,11,.75,"These totals measure accumulated queue burden, not energy. Requests × minutes are explicit.",18,navy,True)
 
     ode=r["ode_forecast"]
-    s=base("G | Forecast the decay trajectory","Member G · Euler and RK4",9,teal)
+    s=base("G | Forecast the decay trajectory","Role G · Euler and RK4",9,teal)
     bullets=[]
     for a in ode["h_comparisons"]:
         bullets.append(f"h={a['h_min']:.1f} min: Euler error {a['euler_final_abs_error']:.3e}; RK4 error {a['rk4_final_abs_error']:.3e} at 10 min")
@@ -358,7 +359,7 @@ def build_presentation(r):
     card(s,6.85,1.85,5.45,2.6,"Accuracy check","\n".join(bullets)+"\nSmaller h reduces Euler error; RK4 is closer here.",blue,15)
     text(s,1,5.1,11,.8,"Both solvers return every time/state pair. A real system needs a rate estimated from observations.",18,navy,True)
 
-    s=base("H | Integrate and test every link","Member H · pipeline and quality",10,orange)
+    s=base("H | Integrate and test every link","Role H · pipeline and quality",10,orange)
     card(s,.9,1.85,3.8,3.0,"One entry point","main.py → preserve/generate → clean → A-G functions → results.json, summary.csv, SVG figures",orange,17)
     card(s,4.85,1.85,3.8,3.0,"Test patterns","Hand checks\nValid boundary cases\nInvalid input rejected\nExact-reference comparison\nIntegrated file outputs",blue,17)
     card(s,8.8,1.85,3.65,3.0,"Ready to review","README, 12-page report, 12-slide deck, speaker script, assessment sheet, requirements checklist",teal,16)
@@ -370,10 +371,10 @@ def build_presentation(r):
     text(s,1,5.0,11,.9,"Recommendation: treat ~15 min as a trend-based alert in this synthetic case, then validate with operational observations.",20,navy,True)
 
     s=base("Decision memo and next steps","Collective close",12,teal)
-    bullet(s,.95,1.9,11,["The numeric chain is reproducible, unit-aware, and tested against exact/hand references.",
-                         "Model-form and extrapolation uncertainty matter more than solver digits.",
-                         "Before deployment: fit on real system data, validate threshold costs, keep monitoring.",
-                         "Timing note: 8 × 2-minute talks = 16 min; the brief also caps the full talk at 10-12 min. Script targets 12 min."],17,teal)
+    bullet(s,.95,1.9,11,["Actual team: Aisha Samir and Rola Hany; proposed speaking split is A-D / E-H.",
+                         "The brief specifies eight people; ask the instructor to approve the two-person team.",
+                         "Eight x two-minute role talks is 16 minutes; this script targets 12 minutes, about six minutes each.",
+                         "GitHub has Aisha's commits only; Rola needs an authentic commit from her own account."],17,teal)
     text(s,.95,5.55,11,.5,"Thank you  •  Questions",22,navy,True)
 
     path=ROOT/"docs"/"presentation.pptx"; path.parent.mkdir(parents=True,exist_ok=True); prs.save(path); return path
@@ -381,23 +382,23 @@ def build_presentation(r):
 
 def build_script(r):
     th=r["threshold_decision"]; d=r["finite_differences"]; integ=r["accumulation"]
-    lines=["# 12-minute presentation script", "", "The brief has a timing conflict: eight members x two minutes is 16 minutes, but the presentation must total 10-12 minutes. This script chooses the 12-minute total and gives each role one focused speaking segment. Please confirm the instructor's preference.", ""]
+    lines=["# 12-minute presentation script", "", "The actual team has two students: Aisha Samir and Rola Hany. Suggested split: Aisha presents roles A-D and Rola presents E-H. This is a proposed speaking division, not a claim about who authored each source file. The brief describes an eight-person team, so ask the instructor to approve the two-person team. It also asks for 10-12 minutes total and two minutes for each of eight members (16 minutes); confirm the required duration.", ""]
     agenda=[
-      ("00:00-01:00 | opening (Member H)","We built one numerical workflow around a server request queue. It answers when a queue is expected to fall below 50 requests, but keeps method and model error visible. The shared synthetic dataset has 49 readings every half minute from 0 through 24 minutes, with one missing value and one injected known measurement error."),
-      ("01:00-02:00 | pipeline (Member H)","The chain is prepare, estimate, differentiate, integrate or model, validate, and decide. Every role consumes the same cleaned series. Raw data is preserved; the reference truth is only used to check accuracy after estimates are calculated."),
-      ("02:00-03:00 | A, data quality",f"The reproducible generator uses Q(t)=100e^-0.05t, seed 4104 and 0.75 percent Gaussian noise. We keep the original 49 rows. The intentionally missing eight-minute sample is interpolated and marked. A separate reading has a known plus four percent bias: its measured error is 4 percent, so it passes the stated five percent tolerance. The synthetic truth is not used to feed the methods."),
-      ("03:00-04:00 | B, interpolation",f"At eight minutes, linear interpolation estimates {r['interpolation']['value']:.3f} requests, compared with {r['interpolation']['reference']:.3f} in the generated truth. At 25 minutes, the estimate is extrapolation and is explicitly lower confidence. The code rejects repeated time coordinates and invalid numbers."),
-      ("04:00-05:00 | C, trend",f"The least-squares fit gives intercept {r['linear_fit']['intercept_requests']:.3f} requests and slope {r['linear_fit']['slope_requests_per_min']:.3f} requests per minute, with SSE {r['linear_fit']['sse_requests_squared']:.2f} requests squared. Residuals and predictions are kept, and the plot overlays observations, fitted trend and 50-request limit. This line summarizes a curved process; it is not the ODE model."),
-      ("05:00-06:00 | D, threshold",f"Bisection and Newton both locate the fitted line's 50-request crossing at about {th['bisection']['root']:.2f} minutes. We report iteration counts and residuals. Bisection rejects an interval without a sign change. The exact synthetic decay crosses at {th['reference_crossing_min']:.2f} minutes, so the line's model-form error is about {th['linear_fit_crossing_abs_error_min']:.2f} minutes."),
-      ("06:00-07:00 | E, rates",f"At ten minutes and a half-minute step, our data-based central difference is {d['central_requests_per_min']:.4f} requests per minute. We also implement forward, backward and second differences. An h study at one, half and one tenth minute compares central and second difference with exact derivatives, showing rounding and truncation separately. Nonpositive h and nonuniform grids are rejected."),
-      ("07:00-08:00 | F, accumulation",f"Integrating the queue over 24 minutes gives accumulated burden in request-minutes. Trapezoid reports {integ['trapezoid']['value']:.2f}; Simpson reports {integ['simpson']['value']:.2f}. Both are compared with the exact synthetic integral. Simpson requires equal spacing and an even number of intervals, so the odd-interval test fails safely."),
-      ("08:00-09:00 | G, forecast",f"We solve dQ/dt equals minus 0.05 Q, starting from the first cleaned observation. Euler and RK4 each return their full path and are compared with the exact decay at ten minutes using h equal to 0.5 and 0.1. The refined Euler error falls, and RK4 is more accurate in this smooth test case."),
-      ("09:00-10:00 | H, engineering", "The main program ties the seven links together. Input validation and reporting are separated from the method functions. NumPy is used for vector work and least squares only; the root solvers, differences, quadrature and ODE methods are direct implementations. Tests include hand-checkable values, invalid inputs, exact comparisons and pipeline output generation."),
-      ("10:00-11:00 | whole-team evidence", "The full package includes raw and cleaned CSV files, a data card, JSON results, a summary CSV, two SVG plots, a twelve-page report with full cleaned-data appendix, a twelve-slide deck, a five-minute role defense guide, test suite, and team assessment sheet. Each reported result includes units and limitations. Our working software run and tests are recorded separately from claims about real service behavior."),
-      ("11:00-12:00 | close and decision",f"For this synthetic case, use approximately 15 minutes as a trend-based alert, not as a service guarantee. The difference between the line crossing and exact decay crossing shows model uncertainty can dominate numeric solver precision. Real deployment needs actual queue measurements, rate estimation, threshold validation, and continued monitoring. Thank you."),
+      ("00:00-01:00 | opening (Aisha and Rola)","We built one numerical workflow around a server request queue. It estimates when the queue falls below 50 requests, while keeping method and model error visible. The shared synthetic dataset has 49 readings every half minute from 0 to 24 minutes, with one missing observation and one known measurement error."),
+      ("01:00-02:00 | pipeline (Aisha and Rola)","The chain is prepare, estimate, differentiate, integrate or model, validate, and decide. Every work package uses the same cleaned series. We preserve raw data, and use its synthetic reference only to check estimates after calculation."),
+      ("02:00-03:00 | Role A, data quality (Aisha)","The reproducible generator uses Q(t)=100e^-0.05t, seed 4104 and 0.75 percent Gaussian noise. We preserve all original rows. The intentionally missing eight-minute sample is interpolated and marked. A separate reading has a known plus four percent bias; its error is 4 percent, so it passes the five percent tolerance. The synthetic truth is never fed into the numerical methods."),
+      ("03:00-04:00 | Role B, interpolation (Aisha)",f"At eight minutes, linear interpolation estimates {r['interpolation']['value']:.3f} requests, compared with {r['interpolation']['reference']:.3f} in the generated truth. At 25 minutes, the estimate is extrapolation and lower confidence. Repeated time coordinates and invalid numbers are rejected."),
+      ("04:00-05:00 | Role C, trend (Aisha)",f"The least-squares fit gives intercept {r['linear_fit']['intercept_requests']:.3f} requests and slope {r['linear_fit']['slope_requests_per_min']:.3f} requests per minute, with SSE {r['linear_fit']['sse_requests_squared']:.2f} requests squared. We retain predictions and residuals. This straight line summarizes a curved process; it is not the ODE model."),
+      ("05:00-06:00 | Role D, threshold (Aisha)",f"Bisection and Newton locate the fitted line's 50-request crossing at about {th['bisection']['root']:.2f} minutes. We report iterations and residuals, and reject bisection intervals without a sign change. The exact synthetic decay crosses at {th['reference_crossing_min']:.2f} minutes; the line's model-form error is about {th['linear_fit_crossing_abs_error_min']:.2f} minutes."),
+      ("06:00-07:00 | Role E, rates (Rola)",f"At ten minutes and a half-minute step, the data-based central difference is {d['central_requests_per_min']:.4f} requests per minute. We also implement forward, backward and second differences. A three-h study compares central and second differences with exact derivatives and shows rounding versus truncation. Nonpositive h and nonuniform grids are rejected."),
+      ("07:00-08:00 | Role F, accumulation (Rola)",f"Integrating the queue over 24 minutes gives accumulated burden in request-minutes. Trapezoid reports {integ['trapezoid']['value']:.2f}; Simpson reports {integ['simpson']['value']:.2f}. Both are compared with the exact synthetic integral. Simpson requires equal spacing and an even interval count."),
+      ("08:00-09:00 | Role G, forecast (Rola)","We solve dQ/dt = -0.05 Q from the first cleaned observation. Euler and RK4 each return the full path and are compared with the exact decay at ten minutes, using h=0.5 and 0.1. A smaller Euler step reduces error, and RK4 is more accurate in this smooth example."),
+      ("09:00-10:00 | Role H, engineering (Rola)","The main program integrates the seven method links. Validation and reporting are separated from computations. NumPy is used for vector work and least squares only; root solvers, differences, quadrature and ODE methods are direct implementations. Tests include hand checks, invalid inputs, exact comparisons and output generation."),
+      ("10:00-11:00 | evidence (Aisha and Rola)","The package includes original and cleaned CSV files, a data card, JSON and CSV results, SVG plots, the twelve-page report, twelve-slide deck, role defense guide, and tests. Results carry units and limitations. Our synthetic evidence does not claim real production performance."),
+      ("11:00-12:00 | close and decision (Aisha and Rola)",f"For this synthetic case, use about 15 minutes as a trend-based alert, not a service guarantee. The difference between the line and exact decay crossings shows model uncertainty can dominate solver precision. Real deployment needs system measurements, rate estimation, threshold validation, and ongoing monitoring. Thank you."),
     ]
     for title,text0 in agenda: lines += [f"## {title}","",text0,""]
-    lines += ["## Team speaking assignment", "", "Members A-G deliver their role segments (03:00-10:00); member H handles the opening, pipeline, integration evidence and conclusion. The slot should be adjusted if the instructor confirms the alternative 16-minute duration.", ""]
+    lines += ["## Team speaking assignment", "", "Suggested division: Aisha presents roles A-D (02:00-06:00); Rola presents roles E-H (06:00-10:00); both share the introduction, integration evidence and close (about six minutes each). This is a presentation plan, not a verified record of past file authorship. The two-person team should obtain instructor approval because the written brief describes an eight-member team.", ""]
     path=ROOT/"docs"/"presentation_script.md"; path.write_text("\n".join(lines),encoding="utf-8"); return path
 
 

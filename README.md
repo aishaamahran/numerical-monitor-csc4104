@@ -3,14 +3,17 @@
 **Team project:** From raw server queue observations to a defensible threshold decision  
 **Course:** CSC4104 Numerical Methods  
 **Language:** Python 3.10+  
-**Team members:** Aisha Samir; Rola Hany  
+**Team members:** Aisha Samir; Rola Hany
+
+**Actual team size:** 2 students
+
 **Data:** reproducible 49-sample synthetic queue series, 0.5-minute spacing
 
 **Public GitHub repository:** [aishaamahran/numerical-monitor-csc4104](https://github.com/aishaamahran/numerical-monitor-csc4104)
 
 ## Project scope
 
-The pipeline joins the seven individual numerical-method roles A-G, with role H providing integration and quality. The shared system variable is the number of queued requests, measured at half-minute intervals from 0 through 24 minutes. This choice follows the Lecture 9 server queue example. It avoids presenting request-minutes as physical energy: the accumulated quantity is clearly labeled queue burden in request-minutes.
+The pipeline implements the seven numerical-method work packages A-G, with H providing integration and quality. The actual team has two students; A-H are assignment work packages, not eight claimed people. The shared system variable is queued requests, measured every half minute from 0 through 24 minutes. This follows the Lecture 9 server queue example and labels the accumulated quantity as request-minutes, not physical energy.
 
 The generator uses the documented synthetic truth `Q(t) = 100 exp(-0.05 t)` requests, seed 4104, and multiplicative Gaussian measurement noise (standard deviation 0.75%). It records one missing value at 8 minutes and injects a known +4% bias at 17 minutes. `raw_data.csv` is preserved; cleaning creates `data.csv` with a single interior linear interpolation. `reference_requests` is ground truth for evaluation only and is never passed into the numerical methods.
 
@@ -32,9 +35,11 @@ Alternatively, install just the runtime requirement with `python -m pip install 
 
 `main.py` is run from any directory using its own project path. It creates data files on first run, reruns the deterministic cleaning and pipeline, and writes `outputs/results.json`, `outputs/summary.csv`, and two standalone SVG figures. It does not overwrite the raw source file if one already exists.
 
-## Pipeline and individual responsibilities
+## Pipeline work packages
 
-| Member | Responsibility | Module and key output |
+Suggested presentation split: Aisha Samir covers roles A-D and Rola Hany covers roles E-H, four roles each. This is a proposed speaking split, not a claim about who authored each source file. Confirm it with both students before presenting. The brief describes an eight-person team, so this actual two-person team needs instructor approval or a formal accommodation.
+
+| Role | Responsibility | Module and key output |
 |---|---|---|
 | A | Generate/preserve data, clean one missing observation, quantify known error | `data.py`: `error_report`; data card and raw/clean CSV |
 | B | Linear interpolation and labeled extrapolation | `interpolation.py`: `interpolate` |
@@ -57,7 +62,7 @@ NumPy is used for vectorized construction and `numpy.linalg.lstsq` only. Bisecti
 - `outputs/queue_and_fit.svg`, `outputs/step_sensitivity.svg`: generated figures.
 - `docs/team_report.pdf`: twelve-page report (introduction, one page per role, conclusion, full clean-data appendix).
 - `docs/presentation.pptx`: twelve-slide presentation.
-- `docs/presentation_script.md`: timed speaking script, one segment per team member.
+- `docs/presentation_script.md`: timed speaking script split between the two named team members.
 - `docs/oral_defense_guide.md`: five-minute individual explanation outline for each role.
 - `docs/requirements_checklist.md`: traceability to the brief and identified conflict.
 - `docs/git_contribution_template.md`: authentic per-member commit instructions/template.
@@ -69,11 +74,11 @@ For the generated data, the 4% reading is accepted against the 5% tolerance. The
 
 ## Presentation timing conflict in the brief
 
-The brief asks both for a total presentation of 10-12 minutes and for two minutes per each of eight members (16 minutes). Both cannot hold simultaneously. The included script targets 12 minutes total and gives each member a dedicated speaking segment; confirm the instructor's preferred timing before presenting.
+The brief asks both for a total presentation of 10-12 minutes and for two minutes per each of eight members (16 minutes). Both cannot hold simultaneously, and the actual team has two students. The included script targets 12 minutes total, split six minutes per person across four role segments each; confirm timing and the proposed role split before presenting.
 
 ## Git contribution record
 
-The brief asks for commits under each student's own name. The provided team members are Aisha Samir and Rola Hany. Git emails/accounts and mapping to the eight A-H assignment roles were not provided, so no commit history or role ownership has been fabricated. Use `docs/git_contribution_template.md` and have each actual member commit their role work with their configured Git identity.
+The brief asks for each team member's own commit. The provided members are Aisha Samir and Rola Hany. The current public history has commits from Aisha's account only, so GitHub does not yet record Rola as a contributor. No commit is fabricated for her. Follow `docs/github_setup.md` for Rola to make a genuine commit from her own account. The proposed A-D/E-H speaking split is not an authorship claim.
 
 ## AI disclosure
 

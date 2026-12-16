@@ -5,6 +5,7 @@ The project brief is the assignment source. Lecture 9 informs the integrated pip
 ## Assignment requirements
 
 - [x] Eight role-specific tasks A-H, with one Python function/module per numerical link.
+- [x] README, report, and slides distinguish the eight required work packages from the actual two-person team.
 - [x] One shared measurement series; 49 deterministic fixed-step samples (within required 40-60), units and source provenance recorded.
 - [x] Synthetic data script; documented noise, one missing sample, and a known 4% reading error.
 - [x] Preserve generated raw data before cleaning; provide cleaned `data.csv` and data card.
@@ -27,10 +28,11 @@ The project brief is the assignment source. Lecture 9 informs the integrated pip
 
 ## Instructor brief constraints requiring real team action
 
-- [ ] Record a commit from each actual member using their actual Git identity. Aisha Samir and Rola Hany are named in this package; their Git emails/accounts and mapping to A-H roles were not provided. Follow `docs/git_contribution_template.md`.
+- [ ] Record a genuine commit from each actual member. Current history is authored by Aisha's account only; Rola still needs to commit using her own GitHub identity. Do not fabricate contributor history.
 - [ ] Resolve presentation timing with instructor: eight x two minutes is 16 minutes, which conflicts with the 10-12 minute total. Included script is 12 minutes, with dedicated role turns.
 - [x] Include the provided team member names, Aisha Samir and Rola Hany, in the report, presentation, and project documentation.
-- [ ] Confirm which A-H roles each named team member will present and explain before submission; the brief describes an eight-member team but only two names were provided.
+- [ ] Confirm the proposed speaking split (Aisha: A-D; Rola: E-H) with the team before presenting.
+- [ ] Actual team size is 2, while the brief specifies 8 members. Obtain instructor approval or accommodation; the software implements all A-H work packages but cannot satisfy the eight-person roster requirement.
 
 ## Lecture 9 alignment
 
