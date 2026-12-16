@@ -1,0 +1,9 @@
+result,value,unit
+samples,49,count
+missing interpolated,1,count
+4% reading accepted,True,boolean
+interpolation estimate,67.20577620700737,requests
+extrapolation estimate,26.50514624658769,requests
+least-squares slope,-2.834568283827591,requests/min
+50-request linear crossing,14.965735401496659,min
+integrated queue burden,1398.260473787889,request-minutes

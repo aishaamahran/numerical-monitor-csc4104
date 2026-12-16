@@ -1,0 +1,18 @@
+CSC4104 Numerical Monitor verification record
+Date: 2026-12-16
+Runtime: Python 3.12.16
+Test runner: pytest 9.2.0
+
+Executed from the project directory after implementation:
+  python main.py
+Result: PASS. The deterministic data/pipeline ran and wrote JSON results, summary CSV, and both SVG figures. Decision output was a fitted-line 50-request crossing at approximately 14.97 minutes versus the 13.86-minute exact synthetic crossing.
+
+  python -m pytest -q
+Result: PASS. 29 tests passed; no failures.
+
+Generated-document checks:
+  Team report: 12 pages; all pages contain extractable text and the full 49-row cleaned series is present in the two-page appendix.
+  Presentation: 12 slides; each slide contains substantive text content.
+  Dataset: 49 cleaned observations, 1 interpolation status, fixed 0.5-minute spacing.
+
+The report PDF was rendered to PNG for visual inspection. The report's section spacing, plots, decision table, and complete data appendix were reviewed. The presentation package structure and slide text were inspected with python-pptx; a slide-by-slide rendered preview was not available in the local runtime.
