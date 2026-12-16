@@ -6,6 +6,8 @@
 **Team members:** Aisha Samir; Rola Hany  
 **Data:** reproducible 49-sample synthetic queue series, 0.5-minute spacing
 
+**Public GitHub repository:** [aishaamahran/numerical-monitor-csc4104](https://github.com/aishaamahran/numerical-monitor-csc4104)
+
 ## Project scope
 
 The pipeline joins the seven individual numerical-method roles A-G, with role H providing integration and quality. The shared system variable is the number of queued requests, measured at half-minute intervals from 0 through 24 minutes. This choice follows the Lecture 9 server queue example. It avoids presenting request-minutes as physical energy: the accumulated quantity is clearly labeled queue burden in request-minutes.

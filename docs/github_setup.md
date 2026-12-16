@@ -1,6 +1,6 @@
 # GitHub publishing notes
 
-This package is ready for a public repository named `numerical-monitor-csc4104`.
+The public repository is live at [github.com/aishaamahran/numerical-monitor-csc4104](https://github.com/aishaamahran/numerical-monitor-csc4104). The `main` branch is pushed and tracks `origin/main`.
 
 ## When an empty public repository exists
 
