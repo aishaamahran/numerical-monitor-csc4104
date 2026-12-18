@@ -202,7 +202,7 @@
   },
   "accumulation": {
     "trapezoid": {
-      "value": 1398.6392704819557,
+      "value": 1398.639270481956,
       "intervals": 48,
       "method": "composite trapezoidal rule"
     },
@@ -213,7 +213,7 @@
     },
     "exact_reference": 1397.611576175596,
     "unit": "request-minutes",
-    "trapezoid_abs_error": 1.0276943063597628,
+    "trapezoid_abs_error": 1.0276943063599902,
     "simpson_abs_error": 0.6488976122930126
   },
   "ode_forecast": {
@@ -872,5 +872,5 @@
       }
     ]
   },
-  "decision_memo": "Estimated queue is below the 50-request service threshold by approximately 14.97 min in the global linear trend. The generating-model crossing is 13.86 min; the 0.50 min discrepancy shows model-form sensitivity. Use the local trend for a conservative operational alert, and validate with more real samples before acting."
+  "decision_memo": "Estimated queue is below the 50-request service threshold by approximately 14.97 min in the global linear trend. The generating-model crossing is 13.86 min; the 1.10 min discrepancy shows model-form sensitivity. Use the local trend for a conservative operational alert, and validate with more real samples before acting."
 }

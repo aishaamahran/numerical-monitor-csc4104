@@ -96,7 +96,7 @@ def run_pipeline(project_dir: str | Path) -> dict[str, object]:
              "measurement_quality":accuracy,"interpolation":interpolation,"extrapolation":extra,
              "linear_fit":{"intercept_requests":fit["intercept"],"slope_requests_per_min":fit["slope"],"sse_requests_squared":fit["sse"],"predicted":fit["predicted"],"residuals":fit["residuals"],"interpretation":fit["interpretation"]},
              "threshold_decision":roots,"finite_differences":diff,"accumulation":integral,"ode_forecast":ode,
-             "decision_memo":("Estimated queue is below the 50-request service threshold by approximately "+f"{br['root']:.2f} min in the global linear trend. The generating-model crossing is {exact_crossing:.2f} min; the 0.50 min discrepancy shows model-form sensitivity. Use the local trend for a conservative operational alert, and validate with more real samples before acting.")}
+             "decision_memo":("Estimated queue is below the 50-request service threshold by approximately "+f"{br['root']:.2f} min in the global linear trend. The generating-model crossing is {exact_crossing:.2f} min; the {abs(float(br['root']) - exact_crossing):.2f} min discrepancy shows model-form sensitivity. Use the local trend for a conservative operational alert, and validate with more real samples before acting.")}
     out_dir.mkdir(parents=True,exist_ok=True)
     (out_dir/"results.json").write_text(json.dumps(results,indent=2),encoding="utf-8")
     _write_summary_csv(out_dir/"summary.csv",results)

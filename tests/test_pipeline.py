@@ -18,3 +18,5 @@ def test_h_integrated_pipeline_writes_all_deliverables(tmp_path):
     assert json.loads((tmp_path/"outputs"/"results.json").read_text())["accumulation"]["unit"] == "request-minutes"
     assert (tmp_path/"outputs"/"queue_and_fit.svg").exists()
     assert (tmp_path/"outputs"/"step_sensitivity.svg").exists()
+    expected_gap = f"{result['threshold_decision']['linear_fit_crossing_abs_error_min']:.2f} min discrepancy"
+    assert expected_gap in result["decision_memo"]
