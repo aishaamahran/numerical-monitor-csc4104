@@ -78,7 +78,10 @@ def table(c,headers,rows,x,y,total,widths,row_h=24,font_size=8):
 def box(c,x,y,w,h,title,body,accent=BLUE):
     c.setFillColor(PALE); c.roundRect(x,y-h,w,h,8,fill=1,stroke=0)
     c.setFillColor(accent); c.roundRect(x,y-h,5,h,2,fill=1,stroke=0)
-    c.setFillColor(NAVY); c.setFont("Helvetica-Bold",9); c.drawString(x+13,y-18,title)
+    title_size=9.0
+    while stringWidth(title,"Helvetica-Bold",title_size)>w-18 and title_size>7.0:
+        title_size-=0.5
+    c.setFillColor(NAVY); c.setFont("Helvetica-Bold",title_size); c.drawString(x+13,y-18,title)
     paragraph(c,body,x+13,y-25,w-25,"small")
 
 def draw_plot(c,results,x,y,w,h):
@@ -86,14 +89,14 @@ def draw_plot(c,results,x,y,w,h):
     fitdata=results["linear_fit"]
     observed=[yp+res for yp,res in zip(fitdata["predicted"],fitdata["residuals"])]
     a=results["linear_fit"]["intercept_requests"]; b=results["linear_fit"]["slope_requests_per_min"]
-    L=x+35; B=y+28; PW=w-48; PH=h-40; ymax=108
+    L=x+35; B=y+28; PW=w-48; PH=h-40; ymax=100
+    def px(t):return L+PW*t/24
+    def py(q):return B+PH*q/ymax
     c.setFillColor(colors.HexColor("#FBFCFE")); c.roundRect(x,y,w,h,6,fill=1,stroke=0)
     for j in range(5):
         yy=B+j*PH/4; c.setStrokeColor(colors.HexColor("#DFE7F0")); c.line(L,yy,L+PW,yy)
         c.setFillColor(MUTED); c.setFont("Helvetica",7); c.drawRightString(L-4,yy-2,str(j*25))
-    c.setStrokeColor(colors.HexColor("#DC2626")); c.setDash(3,2); yy=B+PH*(1-50/ymax); c.line(L,yy,L+PW,yy); c.setDash()
-    def px(t):return L+PW*t/24
-    def py(q):return B+PH*q/ymax
+    c.setStrokeColor(colors.HexColor("#DC2626")); c.setDash(3,2); yy=py(50); c.line(L,yy,L+PW,yy); c.setDash()
     c.setStrokeColor(BLUE); c.setLineWidth(1.4)
     for i in range(48): c.line(px(ts[i]),py(observed[i]),px(ts[i+1]),py(observed[i+1]))
     c.setFillColor(BLUE)
